@@ -70,14 +70,14 @@ function toggleMenu() {
     if (menu.querySelector('a[href="naze-japan.html"]')) return;
     var link = document.createElement('a');
     link.href = 'naze-japan.html';
-    link.textContent = 'Naze Japan';
-    link.setAttribute('data-en', 'Naze Japan');
-    link.setAttribute('data-jp', 'Naze Japan');
+    link.className = 'naze-youtube-link';
+    link.setAttribute('aria-label', 'Naze Japan — YouTube documentaries');
+    link.innerHTML = '<svg aria-hidden="true" focusable="false" width="22" height="16" viewBox="0 0 24 18"><rect x="0" y="0" width="24" height="18" rx="5" fill="currentColor"/><path d="M10 5 L16 9 L10 13 Z" fill="#fff"/></svg><span>Naze Japan</span>';
     menu.insertBefore(link, menu.querySelector('.nav-contact-btn, .mobile-contact'));
   });
   if (document.querySelector('.nav-links')) {
     var style = document.createElement('style');
-    style.textContent = '.nav-links > a { white-space: nowrap; } .nav-links > a:not(.nav-contact-btn) { padding-left: .5rem; padding-right: .5rem; } @media (max-width: 1200px) { .nav-links { display: none; } .nav-hamburger { display: flex; } .nav-logo span { font-size: 1rem; } }';
+    style.textContent = '.nav-links > a.naze-youtube-link, .mobile-menu > a.naze-youtube-link { color: #ff0000; display: inline-flex; align-items: center; gap: .45rem; } .naze-youtube-link svg { flex-shrink: 0; } .nav-links > a { white-space: nowrap; } .nav-links > a:not(.nav-contact-btn) { padding-left: .5rem; padding-right: .5rem; } @media (max-width: 1200px) { .nav-links { display: none; } .nav-hamburger { display: flex; } .nav-logo span { font-size: 1rem; } }';
     document.head.appendChild(style);
   }
 })();
