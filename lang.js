@@ -64,6 +64,24 @@ function toggleMenu() {
   menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
 }
 
+// Add the studio's documentary channel to the shared navigation.
+(function() {
+  document.querySelectorAll('.nav-links, .mobile-menu').forEach(function(menu) {
+    if (menu.querySelector('a[href="naze-japan.html"]')) return;
+    var link = document.createElement('a');
+    link.href = 'naze-japan.html';
+    link.textContent = 'Naze Japan';
+    link.setAttribute('data-en', 'Naze Japan');
+    link.setAttribute('data-jp', 'Naze Japan');
+    menu.insertBefore(link, menu.querySelector('.nav-contact-btn, .mobile-contact'));
+  });
+  if (document.querySelector('.nav-links')) {
+    var style = document.createElement('style');
+    style.textContent = '.nav-links > a { white-space: nowrap; } .nav-links > a:not(.nav-contact-btn) { padding-left: .5rem; padding-right: .5rem; } @media (max-width: 1200px) { .nav-links { display: none; } .nav-hamburger { display: flex; } .nav-logo span { font-size: 1rem; } }';
+    document.head.appendChild(style);
+  }
+})();
+
 // Mark active nav link
 (function() {
   var path = window.location.pathname.split('/').pop() || 'index.html';
