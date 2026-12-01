@@ -740,3 +740,32 @@ footer p { font-size: 0.82rem; color: var(--ink-light); }
   .hero2-inner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .hero2-logo img { width: min(60%, 240px); max-height: 28svh; }
 }
+
+
+/* Distinct service title palettes, shared by English and Japanese. */
+h1[data-en="EN ↔ JP Interpretation"] { --title-start: #1746a2; --title-end: #087f8c; }
+h1[data-en="Subtitle Creation"] { --title-start: #6d28b5; --title-end: #b51f76; }
+h1[data-en="Spokesperson & UGC Actor"] { --title-start: #b74714; --title-end: #be185d; }
+h1[data-en="Voice Acting"] { --title-start: #3730a3; --title-end: #8a25b1; }
+h1:is([data-en="EN ↔ JP Interpretation"], [data-en="Subtitle Creation"], [data-en="Spokesperson & UGC Actor"], [data-en="Voice Acting"]) {
+  color: var(--title-start);
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.08em;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  h1:is([data-en="EN ↔ JP Interpretation"], [data-en="Subtitle Creation"], [data-en="Spokesperson & UGC Actor"], [data-en="Voice Acting"]) {
+    background-image: linear-gradient(110deg, var(--title-start), var(--title-end));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (forced-colors: active), print {
+  h1:is([data-en="EN ↔ JP Interpretation"], [data-en="Subtitle Creation"], [data-en="Spokesperson & UGC Actor"], [data-en="Voice Acting"]) {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+}
